@@ -2,13 +2,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Course {
-
     private final String name;
 
-    // Композиция: список тем создаётся ВНУТРИ Course и наружу не отдаётся.
+    // композиция: список создаётся здесь, наружу не отдаём
     private final List<String> topics = new ArrayList<>();
 
-    // Агрегация: ссылка на профессора, созданного СНАРУЖИ.
+    // агрегация: ссылка на внешнего профессора
     private final Professor professor;
 
     public Course(String name, Professor professor) {
@@ -24,11 +23,7 @@ public class Course {
         return name;
     }
 
-    /**
-     * Возвращает НЕ сам список topics, а его неизменяемую копию.
-     * Аналог const std::vector<std::string>& из C++:
-     * снаружи можно читать, но нельзя менять.
-     */
+    // копия, чтобы снаружи нельзя было менять темы
     public List<String> getTopics() {
         return List.copyOf(topics);
     }
