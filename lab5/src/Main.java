@@ -2,16 +2,28 @@ public class Main {
 
     public static void main(String[] args) {
 
-        // Профессор создаётся здесь, в main. main — его владелец.
         Professor ivanov = new Professor("Иванов И.И.");
 
-        // Курс получает ссылку на уже существующего профессора.
         Course oop = new Course("ООП", ivanov);
+        Course algorithms = new Course("Алгоритмы", ivanov);
+
         oop.addTopic("Классы и объекты");
         oop.addTopic("Наследование");
+        algorithms.addTopic("Сортировки");
+        algorithms.addTopic("Графы");
 
-        System.out.println("Курс: " + oop.getName());
-        System.out.println("Профессор: " + oop.getProfessor().getName());
-        System.out.println("Тем: " + oop.getTopics().size());
+        Student student = new Student("Сидоров П.П.");
+        student.enroll(oop);
+        student.enroll(algorithms);
+        student.enroll(oop); // дубликат — должен быть проигнорирован
+        student.enroll(null); // null — должен быть проигнорирован
+
+        System.out.println("Студент: " + student.getName());
+        System.out.println("Курсы:");
+        for (Course c : student.getCourses()) {
+            System.out.println("  - " + c.getName()
+                    + " (профессор: " + c.getProfessor().getName()
+                    + ", тем: " + c.getTopics().size() + ")");
+        }
     }
 }
