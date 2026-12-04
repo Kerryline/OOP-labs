@@ -11,6 +11,7 @@ public class BudgetStudent extends Student {
         return "Budget";
     }
 
+    @Override
     public int getScholarship() {
         return scholarship;
     }

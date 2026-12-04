@@ -35,4 +35,8 @@ public class Student {
     public int getTuition() {
         return 0;
     }
+
+    public int getScholarship() {
+        return 0;
+    }
 }
