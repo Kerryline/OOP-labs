@@ -1,18 +1,24 @@
+import java.util.ArrayList;
 import java.util.List;
 
 public class Main {
 
     public static void main(String[] args) {
 
-        // 1. Два профессора. Владелец — main (локальные ссылки).
-        Professor ivanov = new Professor("Иванов И.И.");
-        Professor petrova = new Professor("Петрова А.С.");
+        // === Контейнер-владелец профессоров ===
+        // ArrayList держит сильные ссылки на Professor.
+        // Пока переменная professors жива, живы и профессора.
+        List<Professor> professors = new ArrayList<>();
+        professors.add(new Professor("Иванов И.И."));
+        professors.add(new Professor("Петрова А.С."));
 
-        // 2. Два курса, каждый со своим профессором.
-        Course oop = new Course("ООП", ivanov);
-        Course databases = new Course("Базы данных", petrova);
+        // === Курсы получают ССЫЛКИ на элементы контейнера ===
+        // Course по-прежнему НЕ владеет профессором:
+        // он не создаёт его и не «удаляет» (в Java удаления и нет).
+        Course oop = new Course("ООП", professors.get(0));
+        Course databases = new Course("Базы данных", professors.get(1));
 
-        // 3. По 2–3 темы в каждый курс.
+        // === Темы ===
         oop.addTopic("Классы и объекты");
         oop.addTopic("Наследование");
         oop.addTopic("Полиморфизм");
@@ -21,20 +27,25 @@ public class Main {
         databases.addTopic("Нормальные формы");
         databases.addTopic("Транзакции");
 
-        // 4. Один студент, зачисляем на оба курса + проверяем дубликат.
+        // === Студент ===
         Student student = new Student("Сидоров П.П.");
         student.enroll(oop);
         student.enroll(databases);
         student.enroll(oop); // дубликат — игнорируется
 
-        // 5. Профессоры и их курсы.
+        // === Вывод ===
+        System.out.println("=== Профессоры в контейнере ===");
+        for (Professor p : professors) {
+            System.out.println("  - " + p.getName());
+        }
+
+        System.out.println();
         System.out.println("=== Профессоры и их курсы ===");
         for (Course c : List.of(oop, databases)) {
             System.out.println("Профессор " + c.getProfessor().getName()
                     + " ведёт курс \"" + c.getName() + "\"");
         }
 
-        // 6. Студент и его курсы.
         System.out.println();
         System.out.println("=== Студент ===");
         System.out.println("Студент: " + student.getName());
@@ -42,14 +53,12 @@ public class Main {
             System.out.println("  - " + c.getName());
         }
 
-        // 7. Количество тем в каждом курсе.
         System.out.println();
         System.out.println("=== Количество тем ===");
         for (Course c : List.of(oop, databases)) {
             System.out.println(c.getName() + ": " + c.getTopics().size() + " тем");
         }
 
-        // 8. Названия тем по каждому курсу.
         System.out.println();
         System.out.println("=== Темы по курсам ===");
         for (Course c : List.of(oop, databases)) {
@@ -59,7 +68,10 @@ public class Main {
             }
         }
 
-        // После выхода из main локальные ссылки исчезают,
-        // объекты становятся недостижимыми, GC освобождает память.
+        // При выходе из main:
+        // 1) исчезает локальная ссылка professors;
+        // 2) ArrayList становится недостижимым;
+        // 3) вместе с ним недостижимыми становятся профессора;
+        // 4) GC освобождает их. Никакого delete нет и не нужно.
     }
 }
