@@ -4,48 +4,52 @@
 #include <cstdlib>
 #include <ctime>
 
+static void printLabeled(const char* label, const Matrix& m) {
+    std::cout << label << "\n";
+    m.print();
+}
+
 int main() {
     srand(static_cast<unsigned>(time(nullptr)));
 
-    // 1. Создать матрицу a(3, 4), заполнить, вывести
     Matrix a(3, 4);
     a.fillRandom();
-    std::cout << "Matrix a:\n";
-    a.print();
+    printLabeled("Matrix a:", a);
 
-    // 2. Копирование через конструктор копирования
     Matrix b = a;
-
-    // 3. Изменить b и убедиться, что a не изменилась
     b.set(0, 0, 999);
-    std::cout << "\nAfter b.set(0, 0, 999):\n";
-    std::cout << "Matrix a:\n";
-    a.print();
-    std::cout << "Matrix b:\n";
-    b.print();
+    std::cout << "\n=== After b.set(0, 0, 999) ===\n";
+    printLabeled("Matrix a:", a);
+    printLabeled("Matrix b:", b);
 
-    // 4. Присваивание: c = a
     Matrix c(2, 2);
-    c.fillRandom();
+    c.set(0, 0, 7); c.set(0, 1, 7);
+    c.set(1, 0, 7); c.set(1, 1, 7);
+    std::cout << "\n=== BEFORE c = a ===\n";
+    printLabeled("Matrix c:", c);
+
     c = a;
+    std::cout << "\n=== AFTER c = a ===\n";
+    printLabeled("Matrix c:", c);
 
-    // 5. Вывести c — должна быть копия a
-    std::cout << "\nMatrix c after c = a:\n";
-    c.print();
+    c.set(0, 0, 111);
+    std::cout << "\n=== After c.set(0, 0, 111) ===\n";
+    printLabeled("Matrix a:", a);
+    printLabeled("Matrix c:", c);
 
-    // 6. Цепочка присваиваний
     Matrix d, e;
-    d = e = a;
-    std::cout << "\nMatrix d:\n";
-    d.print();
-    std::cout << "Matrix e:\n";
-    e.print();
+    std::cout << "\n=== BEFORE d = e = a ===\n";
+    printLabeled("Matrix d:", d);
+    printLabeled("Matrix e:", e);
 
-    // 7. Самоприсваивание
+    d = e = a;
+    std::cout << "\n=== AFTER d = e = a ===\n";
+    printLabeled("Matrix d:", d);
+    printLabeled("Matrix e:", e);
+
     a = a;
-    std::cout << "\nMatrix a after a = a:\n";
-    a.print();
-    std::cout << "(should be unchanged)\n";
+    std::cout << "\n=== After a = a ===\n";
+    printLabeled("Matrix a:", a);
 
     return 0;
 }
